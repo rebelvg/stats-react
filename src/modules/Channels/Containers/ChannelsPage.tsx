@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import _ from 'lodash';
 import { Alert } from 'reactstrap';
-import ReactTable from 'react-table';
+import ResponsiveTable from '../../Shared/Tables/ResponsiveTable';
 import moment from 'moment';
 import { Link } from 'react-router-dom';
 import humanize from 'humanize-plus';
@@ -65,7 +65,8 @@ class ChannelsPage extends Component<any, any> {
                     <Alert key={channelId} color="success">
                       {stream.server} {stream.app} {stream.channel}
                     </Alert>
-                    <ReactTable
+                    <ResponsiveTable
+                      cardFields={['connectCreated', 'duration', 'bitrate']}
                       columns={[
                         {
                           Header: 'Date',
@@ -135,14 +136,13 @@ class ChannelsPage extends Component<any, any> {
                       minRows={0}
                       sortable={false}
                     />
-                    <ReactTable
+                    <ResponsiveTable
+                      cardFields={['_id', 'duration', 'bitrate']}
                       columns={[
                         {
                           Header: '',
                           accessor: '_id',
                           Cell: (props) => {
-                            console.log(props);
-
                             return `#${props.index + 1}`;
                           },
                           minWidth: 5,

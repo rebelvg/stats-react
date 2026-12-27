@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import axios from 'axios';
-import ReactTable from 'react-table';
+import ResponsiveTable from '../Shared/Tables/ResponsiveTable';
 import { Button } from 'reactstrap';
 import moment from 'moment';
 
@@ -107,13 +107,14 @@ class AdminChannelsPage extends Component<any, { channels: IChannel[] }> {
 
         <button
           onClick={() => {
-            this.props.getAction();
+            this.updateData();
           }}
         >
           Refresh
         </button>
 
-        <ReactTable
+        <ResponsiveTable
+          cardFields={['name', 'type']}
           columns={generateColumns(this.updateData)}
           data={channels}
           showPagination={true}
@@ -126,7 +127,7 @@ class AdminChannelsPage extends Component<any, { channels: IChannel[] }> {
 
         <button
           onClick={() => {
-            this.props.getAction();
+            this.updateData();
           }}
         >
           Refresh

@@ -8,6 +8,8 @@ import store from './store';
 import 'normalize.css/normalize.css';
 import 'bootstrap/dist/css/bootstrap.css';
 import 'react-table/react-table.css';
+import './theme.css';
+import './mobile.css';
 
 injectTapEventPlugin();
 

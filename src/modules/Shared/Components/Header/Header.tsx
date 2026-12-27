@@ -1,31 +1,81 @@
-import React, { Component } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import styled from 'styled-components';
+import React from 'react';
+import { Link, NavLink, withRouter } from 'react-router-dom';
 
 import { config } from '../../../../config';
+import ThemeSelect from './ThemeSelect';
 
 const handleLogout = () => {
   window.localStorage.removeItem('token');
 };
 
-class Header extends Component {
+const sections = {
+  streams: 'Streams',
+  subscribers: 'Subscribers',
+  ips: 'IPs',
+  graphs: 'Graphs',
+  user: 'User',
+  admin: 'Admin',
+};
+
+class Header extends React.Component<any, { open: boolean }> {
+  state = { open: false };
+
   render() {
-    let isLoggedIn = !!window.localStorage.getItem('token') ?? '';
+    const section = this.props.location.pathname.split('/')[1];
+    const { open } = this.state;
+    const isLoggedIn = !!window.localStorage.getItem('token');
 
     return (
-      <HeaderWrap>
-        <StyledLink exact to="/">
-          Home
-        </StyledLink>
-        <StyledLink to="/streams">Streams</StyledLink>
-        <StyledLink to="/subscribers">Subscribers</StyledLink>
-        <StyledLink to="/ips">IPs</StyledLink>
-        <StyledLink exact to="/graphs">
-          Graphs
-        </StyledLink>
-        {!isLoggedIn ? (
-          <span>
-            <MyLink
+      <nav
+        className="stats-nav"
+        aria-label="Main"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') this.setState({ open: false });
+        }}
+      >
+        <button
+          className="btn menu-toggle"
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls="main-links"
+          onClick={() => this.setState({ open: !open })}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path
+              d={open ? 'M5 5L19 19M19 5L5 19' : 'M3 5H21M3 12H21M3 19H21'}
+            />
+          </svg>
+        </button>
+        <strong className="menu-title">
+          {sections[section] || 'Live channels'}
+        </strong>
+        <div
+          id="main-links"
+          className={open ? 'menu-links is-open' : 'menu-links'}
+          onClick={() => this.setState({ open: false })}
+        >
+          <NavLink exact to="/">
+            Home
+          </NavLink>
+          <NavLink to="/streams">Streams</NavLink>
+          <NavLink to="/subscribers">Subscribers</NavLink>
+          <NavLink to="/ips">IPs</NavLink>
+          <NavLink exact to="/graphs">
+            Graphs
+          </NavLink>
+          {isLoggedIn ? (
+            <Link to="/" onClick={handleLogout}>
+              Logout
+            </Link>
+          ) : (
+            <a
               href={`${
                 config.STATS_HOST
               }/users/auth/google?redirectUri=${encodeURIComponent(
@@ -33,56 +83,14 @@ class Header extends Component {
               )}`}
             >
               Login
-            </MyLink>
-          </span>
-        ) : (
-          <span>
-            <StyledLink
-              to="/"
-              onClick={handleLogout}
-              activeStyle={{
-                fontWeight: 'bold',
-                color: 'white',
-              }}
-            >
-              Logout
-            </StyledLink>
-            <StyledLink exact to="/user">
-              User
-            </StyledLink>
-          </span>
-        )}
-      </HeaderWrap>
+            </a>
+          )}
+          {isLoggedIn && <NavLink to="/user">User</NavLink>}
+        </div>
+        <ThemeSelect />
+      </nav>
     );
   }
 }
 
-export default Header;
-
-const StyledLink = styled(NavLink)`
-  margin: 0px 10px;
-  color: white;
-  cursor: pointer;
-  text-decoration: none;
-  font-weight: bold;
-  &.active {
-    color: red;
-  }
-`;
-
-const HeaderWrap = styled.div`
-  width: 100%;
-  background-color: #262626;
-  padding: 15px 0px;
-`;
-
-const MyLink = styled.a`
-  margin: 0px 10px;
-  color: white;
-  cursor: pointer;
-  text-decoration: none;
-  font-weight: bold;
-  &.active {
-    color: red;
-  }
-`;
+export default withRouter(Header);

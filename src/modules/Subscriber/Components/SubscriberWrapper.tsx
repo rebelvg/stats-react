@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import ReactTable from 'react-table';
+import ResponsiveTable from '../../Shared/Tables/ResponsiveTable';
 import _ from 'lodash';
 
 import streamsTable from '../../Shared/Tables/StreamsTable';
@@ -17,7 +17,8 @@ class StreamWrapper extends Component<any, any> {
     return (
       <div>
         Subscriber
-        <ReactTable
+        <ResponsiveTable
+          cardFields={['channel', 'duration', 'bitrate', 'protocol']}
           columns={subscribersTable()}
           data={subscribers}
           showPagination={false}
@@ -25,7 +26,8 @@ class StreamWrapper extends Component<any, any> {
           sortable={false}
         />
         Streams: {streams.length}
-        <ReactTable
+        <ResponsiveTable
+          cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
           columns={streamsTable({
             apps: _.chain(streams).map('app').uniq().value(),
             channels: _.chain(streams).map('channel').uniq().value(),

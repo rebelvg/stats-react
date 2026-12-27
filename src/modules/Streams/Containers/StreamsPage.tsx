@@ -1,12 +1,11 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import humanize from 'humanize-plus';
-import moment from 'moment';
-import qs from 'qs';
 import humanizeDuration from 'humanize-duration';
 import { Alert } from 'reactstrap';
 
-import StreamsWrapper from '../Components/StreamsWrapper';
+import PagedTable from '../../Shared/Tables/PagedTable';
+import streamsTable from '../../Shared/Tables/StreamsTable';
 import {
   getAction,
   getError,
@@ -23,10 +22,6 @@ import {
   { getAction },
 )
 class StreamsPage extends Component<any, any> {
-  componentDidMount() {
-    this.props.getAction();
-  }
-
   render() {
     const {
       streams = [],
@@ -47,54 +42,51 @@ class StreamsPage extends Component<any, any> {
     const { search } = this.props.location;
     const { error, isLoading } = this.props;
 
-    if (error) return <Alert color="danger">{error}</Alert>;
-
-    let searchParams = qs.parse(search, { ignoreQueryPrefix: true });
-
     return (
-      <div>
-        <button
-          onClick={() => {
-            this.props.getAction();
-          }}
-        >
-          Refresh
-        </button>
-
-        <StreamsWrapper
-          streams={streams}
-          options={options}
+      <div className="stats-page">
+        {error && <Alert color="danger">{error}</Alert>}
+        <PagedTable
+          data={streams}
+          columns={streamsTable(options)}
+          cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
           pages={pages}
           getData={this.props.getAction}
-          searchParams={searchParams}
-          isLoading={isLoading}
+          history={this.props.history}
+          search={search}
+          loading={isLoading}
         />
 
-        <button
-          onClick={() => {
-            this.props.getAction();
-          }}
-        >
-          Refresh
-        </button>
-
-        <div>Total Traffic: {humanize.fileSize(totalBytes)}</div>
-        <div>
-          Total Duration:{' '}
-          {humanizeDuration(totalDuration * 1000, {
-            round: true,
-            largest: 3,
-          })}
+        <div className="stats-totals">
+          <div className="mobile-total">
+            <span>Streams:</span> {total ?? 0}
+          </div>
+          <div>
+            <span>Total Traffic:</span> {humanize.fileSize(totalBytes)}
+          </div>
+          <div>
+            <span>Total Duration:</span>{' '}
+            {humanizeDuration(totalDuration * 1000, {
+              round: true,
+              largest: 3,
+            })}
+          </div>
+          <div>
+            <span>Total Connections:</span> {totalConnections}
+          </div>
+          <div>
+            <span>Total Peak Viewers:</span> {totalPeakViewers}
+          </div>
+          <div>
+            <span>Unique IPs:</span> {totalIPs}
+          </div>
         </div>
-        <div>Total Connections: {totalConnections}</div>
-        <div>Total Peak Viewers: {totalPeakViewers}</div>
-        <div>Unique IPs: {totalIPs}</div>
-        <br />
-        <div>Showing: {streams.length}</div>
-        <div>Total: {total}</div>
-        <div>Limit: {limit}</div>
-        <div>Page: {page}</div>
-        <div>Pages: {pages}</div>
+        <div className="stats-counts">
+          <div>Showing: {streams.length}</div>
+          <div>Total: {total}</div>
+          <div>Limit: {limit}</div>
+          <div>Page: {page}</div>
+          <div>Pages: {pages}</div>
+        </div>
       </div>
     );
   }

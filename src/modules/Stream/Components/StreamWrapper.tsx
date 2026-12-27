@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import ReactTable from 'react-table';
+import ResponsiveTable from '../../Shared/Tables/ResponsiveTable';
 import moment from 'moment';
 import {
   LineChart,
@@ -140,7 +140,8 @@ class StreamWrapper extends Component<any, any> {
     return (
       <div>
         Stream
-        <ReactTable
+        <ResponsiveTable
+          cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
           columns={streamsTable()}
           data={streams}
           showPagination={false}
@@ -148,7 +149,8 @@ class StreamWrapper extends Component<any, any> {
           sortable={false}
         />
         Related Streams: {relatedStreams.length}
-        <ReactTable
+        <ResponsiveTable
+          cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
           columns={streamsTable()}
           data={relatedStreams}
           showPagination={false}
@@ -185,17 +187,26 @@ class StreamWrapper extends Component<any, any> {
           </LineChart>
         </ResponsiveContainer>
         Subscribers: {subscribers.length}
-        <div>Total Traffic: {humanize.fileSize(totalBytes)}</div>
-        <div>
-          Total Duration:{' '}
-          {humanizeDuration(totalDuration * 1000, {
-            round: true,
-            largest: 3,
-          })}
+        <div className="stats-totals">
+          <div>
+            <span>Total Traffic:</span> {humanize.fileSize(totalBytes)}
+          </div>
+          <div>
+            <span>Total Duration:</span>{' '}
+            {humanizeDuration(totalDuration * 1000, {
+              round: true,
+              largest: 3,
+            })}
+          </div>
+          <div>
+            <span>Total Peak Viewers:</span> {totalPeakViewers}
+          </div>
+          <div>
+            <span>Unique IPs:</span> {totalIPs}
+          </div>
         </div>
-        <div>Total Peak Viewers: {totalPeakViewers}</div>
-        <div>Unique IPs: {totalIPs}</div>
-        <ReactTable
+        <ResponsiveTable
+          cardFields={['channel', 'duration', 'bitrate', 'protocol']}
           columns={subscribersTable(options, ['app', 'channel'])}
           data={subscribers}
           showPagination={false}

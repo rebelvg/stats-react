@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import ReactTable from 'react-table';
+import ResponsiveTable from '../../../Shared/Tables/ResponsiveTable';
 import { connect } from 'react-redux';
 import AdminHeader from '../../../Shared/Components/AdminHeader/AdminHeader';
 import { Alert } from 'reactstrap';
@@ -42,7 +42,8 @@ class UsersPage extends Component<any, any> {
           Refresh
         </button>
 
-        <ReactTable
+        <ResponsiveTable
+          cardFields={['name', 'isAdmin', 'isStreamer']}
           columns={usersTable(this.props.putUser)}
           data={users}
           showPagination={true}

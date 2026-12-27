@@ -1,0 +1,298 @@
+.menu-links {
+  display: flex;
+}
+
+.menu-toggle.btn,
+.mobile-total,
+.menu-title {
+  display: none;
+}
+
+.bar-graph {
+  max-width: 900px;
+}
+
+.monthly-graph {
+  height: 720px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --panel: var(--surface, #fff);
+    --line: var(--border, #d6dee9);
+    --secondary-text: var(--muted, #526379);
+    --highlight: var(--accent, #135dab);
+  }
+
+  [data-theme='light'] body {
+    background: #f1f5fa;
+    color: #172539;
+  }
+
+  main {
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  main .stats-nav {
+    margin: -12px -12px 12px;
+  }
+
+  .stats-nav {
+    padding: 6px 12px;
+  }
+
+  .menu-toggle.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: 4px;
+    margin-left: -8px;
+    color: inherit;
+  }
+
+  .menu-title {
+    display: block;
+  }
+
+  .theme-select {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .menu-links {
+    display: none;
+  }
+
+  .menu-links.is-open {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    order: 1;
+    margin-top: 6px;
+  }
+
+  .stats-nav a {
+    padding: 11px 12px;
+  }
+
+  .monthly-graph {
+    height: 360px;
+  }
+
+  .recharts-wrapper {
+    font-size: 12px;
+  }
+
+  .recharts-responsive-container {
+    margin: 12px 0;
+  }
+
+  .stats-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  main button:not(.btn) {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: var(--highlight);
+    margin-bottom: 10px;
+  }
+
+  main button,
+  main select,
+  main input.form-control,
+  .card-list input {
+    min-height: 44px;
+  }
+
+  .mobile-total {
+    display: block;
+  }
+
+  .paged-table > button,
+  .stats-counts {
+    display: none;
+  }
+
+  .stats-totals,
+  .filter-fields,
+  .card-extra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stats-totals {
+    order: -1;
+    margin-bottom: 10px;
+  }
+
+  .stats-totals > div,
+  .stat-card,
+  .card-filters[open] {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .stats-totals > div {
+    padding: 10px 12px;
+    font-weight: 600;
+  }
+
+  .stats-totals span,
+  .card-metrics dt,
+  .filter-fields label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--secondary-text);
+  }
+
+  .stats-totals span {
+    margin-bottom: 2px;
+  }
+
+  .card-list {
+    margin: 8px 0 16px;
+  }
+
+  .stat-card {
+    margin-bottom: 12px;
+    padding: 0 14px;
+  }
+
+  .stat-card header,
+  .card-sort,
+  .card-tools,
+  .card-pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card header {
+    border-bottom: 1px solid var(--line);
+    min-height: 52px;
+    padding: 6px 0;
+  }
+
+  .stat-date {
+    margin-left: auto;
+    font-size: 0.875rem;
+  }
+
+  .stat-card a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .live-badge {
+    color: #a7f3d0;
+    background: #145544;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .card-metrics {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .card-metrics:not(.card-extra) {
+    grid-auto-flow: column;
+  }
+
+  .card-metrics dd {
+    font-weight: 600;
+    margin: 3px 0 0;
+  }
+
+  .stat-card details {
+    border-top: 1px solid var(--line);
+  }
+
+  .card-list summary {
+    cursor: pointer;
+    padding: 10px 0;
+    color: var(--highlight);
+    font-weight: 500;
+  }
+
+  .card-tools:not(:empty) {
+    margin-bottom: 12px;
+  }
+
+  .card-sort,
+  .card-sort select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-sort {
+    flex-wrap: nowrap;
+  }
+
+  .card-list input,
+  .card-list select,
+  .card-list .card-sort button,
+  .card-list .card-refresh,
+  .card-pager button,
+  .card-filters:not([open]) summary {
+    font-size: 1rem;
+    color: inherit;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .card-list .card-refresh,
+  .card-list .card-sort button {
+    min-width: 44px;
+    color: var(--highlight);
+    padding: 6px;
+  }
+
+  .card-filters[open] {
+    width: 100%;
+    padding: 0 12px 12px;
+  }
+
+  .filter-fields label {
+    margin: 0;
+  }
+
+  .filter-fields input {
+    margin-top: 4px;
+    color: var(--text, #172539);
+  }
+
+  .card-pager {
+    justify-content: space-between;
+  }
+
+  .card-pager button {
+    flex: 1;
+    min-width: 44px;
+    padding: 4px;
+    font-size: 1.25rem;
+    color: var(--highlight);
+  }
+
+  .card-pager select {
+    margin-left: auto;
+  }
+}

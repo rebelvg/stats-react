@@ -7,7 +7,9 @@ class App extends Component {
     return (
       <div>
         <Header />
-        <Routes />
+        <main>
+          <Routes />
+        </main>
       </div>
     );
   }

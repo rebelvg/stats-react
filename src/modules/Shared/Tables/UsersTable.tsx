@@ -67,7 +67,7 @@ function tableConfigOptions(putUser) {
         onClick={() => {
           putUser(props.original._id, {
             isAdmin: !props.value,
-          }).catch();
+          });
         }}
         block
         disabled={props.original._id === userId}
@@ -87,7 +87,7 @@ function tableConfigOptions(putUser) {
         onClick={() => {
           putUser(props.original._id, {
             isStreamer: !props.value,
-          }).catch();
+          });
         }}
         block
       >
