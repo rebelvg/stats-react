@@ -1,11 +1,14 @@
 import React from 'react';
-import { Link, NavLink, withRouter } from 'react-router-dom';
+import { NavLink, withRouter } from 'react-router-dom';
 
 import { config } from '../../../../config';
 import ThemeSelect from './ThemeSelect';
 
-const handleLogout = () => {
+const handleLogout = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  event.preventDefault();
   window.localStorage.removeItem('token');
+  // Drop the Redux store, including any admin-only rows.
+  window.location.replace('/');
 };
 
 const sections = {
@@ -71,9 +74,9 @@ class Header extends React.Component<any, { open: boolean }> {
             Graphs
           </NavLink>
           {isLoggedIn ? (
-            <Link to="/" onClick={handleLogout}>
+            <a href="/" onClick={handleLogout}>
               Logout
-            </Link>
+            </a>
           ) : (
             <a
               href={`${

@@ -208,3 +208,8 @@
 [data-theme='dark'] .recharts-tooltip-cursor {
   fill: var(--raised);
 }
+
+.ReactTable .rt-td.location-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

@@ -3,13 +3,26 @@ import ReactTable from 'react-table';
 
 const mobile = window.matchMedia('(max-width: 760px)');
 
+const locationColumn = {
+  Header: 'Location',
+  accessor: 'location',
+  sortable: false,
+  filterable: false,
+  minWidth: 150,
+  className: 'location-cell',
+  Cell: ({ value }) =>
+    [value?.city, value?.country].filter(Boolean).join(', ') || 'Unknown',
+};
+
 function Card({ row, columns, fields }) {
   const [title, ...metrics] = fields
     .map((id) => columns.find((column) => column.id === id))
     .filter(Boolean);
   const date = columns.find((column) => column.id === 'connectCreated');
+  const location = columns.find((column) => column.id === 'location');
   const extra = columns.filter(
-    (column) => column !== date && !fields.includes(column.id),
+    (column) =>
+      column !== date && column !== location && !fields.includes(column.id),
   );
 
   function cell(column) {
@@ -36,6 +49,9 @@ function Card({ row, columns, fields }) {
         {row._original.isLive && <span className="live-badge">Live</span>}
         {date && title !== date && (
           <span className="stat-date">{cell(date)}</span>
+        )}
+        {location && (
+          <span className="card-location">Location: {cell(location)}</span>
         )}
       </header>
       <dl className="card-metrics">{metrics.map(metric)}</dl>
@@ -201,9 +217,17 @@ export default class ResponsiveTable extends Component<
   updateLayout = () => this.setState({ compact: mobile.matches });
 
   render() {
-    const { cardFields, onRefresh, ...props } = this.props;
+    const { cardFields, onRefresh, columns, data, ...props } = this.props;
+    // Only admin responses include this field, even when the lookup missed.
+    const hasLocation = data.some((row) =>
+      Object.prototype.hasOwnProperty.call(row, 'location'),
+    );
     return (
-      <ReactTable {...props}>
+      <ReactTable
+        {...props}
+        data={data}
+        columns={hasLocation ? [...columns, locationColumn] : columns}
+      >
         {(state, renderTable, table) => {
           if (!this.state.compact) return renderTable();
 

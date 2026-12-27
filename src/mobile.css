@@ -184,6 +184,13 @@
     padding: 6px 0;
   }
 
+  .card-location {
+    width: 100%;
+    font-size: 0.875rem;
+    color: var(--secondary-text);
+    margin-bottom: 4px;
+  }
+
   .stat-date {
     margin-left: auto;
     font-size: 0.875rem;

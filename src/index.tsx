@@ -13,6 +13,15 @@ import './mobile.css';
 
 injectTapEventPlugin();
 
+// Discard cached admin responses when another tab changes accounts.
+window.addEventListener('storage', (event) => {
+  if (event.key === 'token' || event.key === null) window.location.reload();
+});
+
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) window.location.reload();
+});
+
 const appElement = document.createElement('div');
 appElement.setAttribute('id', 'app');
 document.body.appendChild(appElement);
