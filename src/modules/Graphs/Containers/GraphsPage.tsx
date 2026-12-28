@@ -109,129 +109,136 @@ class GraphsPage extends Component<any> {
     });
 
     return (
-      <div>
+      <div className="graphs-page">
+        <h1 className="page-title">Graphs</h1>
         {user && <Alert color="primary">{user.name}</Alert>}
-        <div className="bar-graph">
-          <ResponsiveContainer width="100%" height={350}>
-            <BarChart
-              data={topStreamersData}
-              margin={{ top: 20, right: 16, left: 5, bottom: 5 }}
-              onClick={(data) => {
-                const userId = data?.activePayload?.[0]?.payload?.userId;
-                if (!userId) return;
+        <div className="graph-grid">
+          <section className="graph-panel">
+            <h2>Top streamers</h2>
+            <ResponsiveContainer width="100%" height={350}>
+              <BarChart
+                data={topStreamersData}
+                margin={{ top: 20, right: 16, left: 5, bottom: 5 }}
+                onClick={(data) => {
+                  const userId = data?.activePayload?.[0]?.payload?.userId;
+                  if (!userId) return;
 
-                this.props.history.push(`/graphs/${userId}`);
-              }}
-            >
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis width={48} />
-              <Tooltip
-                formatter={(value) => {
-                  return humanizeDuration(value * 60 * 60 * 1000, {
-                    round: true,
-                    largest: 2,
-                  });
+                  this.props.history.push(`/graphs/${userId}`);
                 }}
-              />
-              <Legend />
-              <Bar
-                stackId={0}
-                name="Hours Streamed"
-                dataKey="value"
-                fill="#8884d8"
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis width={48} />
+                <Tooltip
+                  formatter={(value) => {
+                    return humanizeDuration(value * 60 * 60 * 1000, {
+                      round: true,
+                      largest: 2,
+                    });
+                  }}
+                />
+                <Legend />
+                <Bar
+                  stackId={0}
+                  name="Hours Streamed"
+                  dataKey="value"
+                  fill="#7797ff"
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </section>
 
-        <div className="monthly-graph">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart
-              data={lineChartDataMonthlyStatsStreams}
-              margin={{ top: 5, right: 16, left: 0, bottom: 5 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis width={48} />
-              <Tooltip />
-              <Legend />
-              <Line
-                name="Hours Streamed"
-                type="monotone"
-                dataKey="value"
-                stroke="#8884d8"
-              />
-              <Line
-                name="Hours Viewed"
-                type="monotone"
-                dataKey="valueSubs"
-                stroke="#82ca9d"
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
+          <section className="graph-panel">
+            <h2>Hours by month</h2>
+            <ResponsiveContainer width="100%" height={350}>
+              <LineChart
+                data={lineChartDataMonthlyStatsStreams}
+                margin={{ top: 5, right: 16, left: 0, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis width={48} />
+                <Tooltip />
+                <Legend />
+                <Line
+                  name="Hours Streamed"
+                  type="monotone"
+                  dataKey="value"
+                  stroke="#7797ff"
+                />
+                <Line
+                  name="Hours Viewed"
+                  type="monotone"
+                  dataKey="valueSubs"
+                  stroke="#37b69a"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </section>
 
-        <div className="bar-graph">
-          <ResponsiveContainer width="100%" height={350}>
-            <BarChart data={barChartDataDayOfWeekStatsStreams}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis
-                dataKey="name"
-                tickFormatter={(value) => DAYS_OF_THE_WEEK[value - 1]}
-              />
-              <YAxis width={48} />
-              <Tooltip
-                labelFormatter={(value) => DAYS_OF_THE_WEEK[value - 1]}
-              />
-              <Legend />
-              <Bar
-                stackId={0}
-                name="Hours Streamed"
-                dataKey="value"
-                fill="#8884d8"
-              />
-              <Bar
-                stackId={0}
-                name="Hours Viewed"
-                dataKey="valueSubs"
-                fill="#82ca9d"
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+          <section className="graph-panel">
+            <h2>Hours by weekday</h2>
+            <ResponsiveContainer width="100%" height={350}>
+              <BarChart data={barChartDataDayOfWeekStatsStreams}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="name"
+                  tickFormatter={(value) => DAYS_OF_THE_WEEK[value - 1]}
+                />
+                <YAxis width={48} />
+                <Tooltip
+                  labelFormatter={(value) => DAYS_OF_THE_WEEK[value - 1]}
+                />
+                <Legend />
+                <Bar
+                  stackId={0}
+                  name="Hours Streamed"
+                  dataKey="value"
+                  fill="#7797ff"
+                />
+                <Bar
+                  stackId={0}
+                  name="Hours Viewed"
+                  dataKey="valueSubs"
+                  fill="#37b69a"
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </section>
 
-        <div className="bar-graph">
-          <ResponsiveContainer width="100%" height={350}>
-            <BarChart data={barChartTimeOfDayStatsStreams}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis
-                dataKey="name"
-                tickFormatter={(value) =>
-                  moment.utc(value * 3600 * 1000).format('HH:mm')
-                }
-              />
-              <YAxis width={48} />
-              <Tooltip
-                labelFormatter={(value) =>
-                  moment.utc(value * 3600 * 1000).format('HH:mm')
-                }
-              />
-              <Legend />
-              <Bar
-                stackId={0}
-                name="Hours Streamed"
-                dataKey="value"
-                fill="#8884d8"
-              />
-              <Bar
-                stackId={0}
-                name="Hours Viewed"
-                dataKey="valueSubs"
-                fill="#82ca9d"
-              />
-            </BarChart>
-          </ResponsiveContainer>
+          <section className="graph-panel">
+            <h2>Hours by time of day (UTC)</h2>
+            <ResponsiveContainer width="100%" height={350}>
+              <BarChart data={barChartTimeOfDayStatsStreams}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="name"
+                  tickFormatter={(value) =>
+                    moment.utc(value * 3600 * 1000).format('HH:mm')
+                  }
+                />
+                <YAxis width={48} />
+                <Tooltip
+                  labelFormatter={(value) =>
+                    moment.utc(value * 3600 * 1000).format('HH:mm')
+                  }
+                />
+                <Legend />
+                <Bar
+                  stackId={0}
+                  name="Hours Streamed"
+                  dataKey="value"
+                  fill="#7797ff"
+                />
+                <Bar
+                  stackId={0}
+                  name="Hours Viewed"
+                  dataKey="valueSubs"
+                  fill="#37b69a"
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </section>
         </div>
       </div>
     );

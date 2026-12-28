@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
+import { Metric, duration } from '../../Shared/Components/Metrics';
 import { connect } from 'react-redux';
 import humanize from 'humanize-plus';
-import humanizeDuration from 'humanize-duration';
 import { Alert } from 'reactstrap';
 
 import PagedTable from '../../Shared/Tables/PagedTable';
@@ -28,8 +28,6 @@ class StreamsPage extends Component<any, any> {
       options = {},
       info = {},
       total,
-      limit,
-      page,
       pages,
     } = this.props.data;
     const {
@@ -44,8 +42,34 @@ class StreamsPage extends Component<any, any> {
 
     return (
       <div className="stats-page">
+        <h1 className="page-title">Streams</h1>
         {error && <Alert color="danger">{error}</Alert>}
+        <div className="stats-totals">
+          <Metric icon="streams" label="Streams" value={total} />
+          <Metric
+            icon="traffic"
+            label="Total traffic"
+            value={humanize.fileSize(totalBytes)}
+          />
+          <Metric
+            icon="duration"
+            label="Total duration"
+            value={duration(totalDuration, 3)}
+          />
+          <Metric
+            icon="connections"
+            label="Connections"
+            value={totalConnections}
+          />
+          <Metric
+            icon="viewers"
+            label="Peak viewers"
+            value={totalPeakViewers}
+          />
+          <Metric icon="network" label="Unique IPs" value={totalIPs} />
+        </div>
         <PagedTable
+          total={total}
           data={streams}
           columns={streamsTable(options)}
           cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
@@ -55,38 +79,6 @@ class StreamsPage extends Component<any, any> {
           search={search}
           loading={isLoading}
         />
-
-        <div className="stats-totals">
-          <div className="mobile-total">
-            <span>Streams:</span> {total ?? 0}
-          </div>
-          <div>
-            <span>Total Traffic:</span> {humanize.fileSize(totalBytes)}
-          </div>
-          <div>
-            <span>Total Duration:</span>{' '}
-            {humanizeDuration(totalDuration * 1000, {
-              round: true,
-              largest: 3,
-            })}
-          </div>
-          <div>
-            <span>Total Connections:</span> {totalConnections}
-          </div>
-          <div>
-            <span>Total Peak Viewers:</span> {totalPeakViewers}
-          </div>
-          <div>
-            <span>Unique IPs:</span> {totalIPs}
-          </div>
-        </div>
-        <div className="stats-counts">
-          <div>Showing: {streams.length}</div>
-          <div>Total: {total}</div>
-          <div>Limit: {limit}</div>
-          <div>Page: {page}</div>
-          <div>Pages: {pages}</div>
-        </div>
       </div>
     );
   }

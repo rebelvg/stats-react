@@ -1,13 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import {
-  Alert,
-  ListGroup,
-  ListGroupItem,
-  ListGroupItemHeading,
-  ListGroupItemText,
-  Button,
-} from 'reactstrap';
+import { Alert, Button } from 'reactstrap';
 import moment from 'moment';
 import AdminHeader from '../../Shared/Components/AdminHeader/AdminHeader';
 
@@ -94,31 +87,37 @@ class UserPage extends Component<any, any> {
     const encodedKey = streamKey && encodeURIComponent(streamKey);
 
     return (
-      <div>
-        {user.isAdmin ? <AdminHeader /> : null}
-        <ListGroup>
-          <ListGroupItem>
-            <ListGroupItemHeading>Name</ListGroupItemHeading>
-            <ListGroupItemText>{user.name}</ListGroupItemText>
-          </ListGroupItem>
-          <ListGroupItem>
-            <ListGroupItemHeading>Is Admin</ListGroupItemHeading>
-            <ListGroupItemText>{user.isAdmin ? 'Yes' : 'No'}</ListGroupItemText>
-          </ListGroupItem>
-          <ListGroupItem>
-            <ListGroupItemHeading>Is Streamer</ListGroupItemHeading>
-            <ListGroupItemText>
-              {user.isStreamer ? 'Yes' : 'No'}
-            </ListGroupItemText>
-          </ListGroupItem>
-          <ListGroupItem>
+      <div className="settings-page">
+        <h1 className="page-title">User settings</h1>
+        {user.isAdmin && <AdminHeader />}
+        <div className="settings-grid">
+          <section>
+            <h2>Account</h2>
+            <dl className="account-info">
+              <div>
+                <dt>Name</dt>
+                <dd>{user.name}</dd>
+              </div>
+              <div>
+                <dt>Admin</dt>
+                <dd>{user.isAdmin ? 'Yes' : 'No'}</dd>
+              </div>
+              <div>
+                <dt>Streamer</dt>
+                <dd>{user.isStreamer ? 'Yes' : 'No'}</dd>
+              </div>
+              <div>
+                <dt>Created</dt>
+                <dd>{moment(user.createdAt).format('D MMM YYYY, HH:mm')}</dd>
+              </div>
+            </dl>
             <CopyField label="API Key" secret={user.token} />
             <small className="text-muted">
               Keys are hidden. Use Copy to get the full value.
             </small>
-          </ListGroupItem>
-          <ListGroupItem>
-            <ListGroupItemHeading>Streaming</ListGroupItemHeading>
+          </section>
+          <section>
+            <h2>Streaming</h2>
             {streamKey && <CopyField label="Stream Key" secret={streamKey} />}
             {streamServer ? (
               <CopyField label="OBS Server" prefix={streamServer} />
@@ -164,14 +163,8 @@ class UserPage extends Component<any, any> {
                 Could not confirm rotation. Reload to check your current key.
               </Alert>
             )}
-          </ListGroupItem>
-          <ListGroupItem>
-            <ListGroupItemHeading>Date Created</ListGroupItemHeading>
-            <ListGroupItemText>
-              {moment(user.createdAt).format('ddd D/MMM/YY HH:mm')}
-            </ListGroupItemText>
-          </ListGroupItem>
-        </ListGroup>
+          </section>
+        </div>
       </div>
     );
   }

@@ -10,6 +10,7 @@ import 'bootstrap/dist/css/bootstrap.css';
 import 'react-table/react-table.css';
 import './theme.css';
 import './mobile.css';
+import './dashboard.css';
 
 injectTapEventPlugin();
 

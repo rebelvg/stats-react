@@ -3,16 +3,17 @@ import moment from 'moment';
 import { Link } from 'react-router-dom';
 import humanize from 'humanize-plus';
 import _ from 'lodash';
-import humanizeDuration from 'humanize-duration';
+import { duration } from '../Components/Metrics';
 
 const tableConfigTemplate = [
   {
     Header: 'Date',
     accessor: 'connectCreated',
+    minWidth: 143,
     Cell: (props) => {
       return (
         <Link to={'/subscribers/' + props.original._id}>
-          {moment(props.value).format('ddd D/MMM/YY HH:mm')}
+          {moment(props.value).format('D MMM YY, HH:mm')}
         </Link>
       );
     },
@@ -20,61 +21,48 @@ const tableConfigTemplate = [
   {
     Header: 'App',
     accessor: 'app',
-    minWidth: 40,
+    minWidth: 60,
   },
   {
     Header: 'Channel',
     accessor: 'channel',
-    minWidth: 40,
+    minWidth: 106,
   },
   {
-    Header: 'Last Update',
+    Header: 'Last update',
     accessor: 'connectUpdated',
+    minWidth: 143,
     Cell: (props) => {
-      return props.original.isLive
-        ? 'Live!'
-        : moment(props.value).format('ddd D/MMM/YY HH:mm');
+      return props.original.isLive ? (
+        <span className="live-badge">Live</span>
+      ) : (
+        moment(props.value).format('D MMM YY, HH:mm')
+      );
     },
   },
   {
     Header: 'Bitrate',
     accessor: 'bitrate',
+    minWidth: 100,
     Cell: (props) => {
       return `${props.value} kbps`;
     },
-    minWidth: 40,
   },
   {
-    Header: 'Net Traffic',
+    Header: 'Traffic',
     accessor: 'bytes',
+    minWidth: 90,
     Cell: (props) => {
       return humanize.fileSize(props.value);
     },
-    minWidth: 40,
   },
   {
     Header: 'Duration',
     accessor: 'duration',
+    minWidth: 82,
     Cell: (props) => {
-      return humanizeDuration(props.value * 1000, {
-        round: true,
-        largest: 2,
-        language: 'shortEn',
-        languages: {
-          shortEn: {
-            y: 'y',
-            mo: 'mo',
-            w: 'w',
-            d: 'd',
-            h: 'h',
-            m: 'm',
-            s: 'sec',
-            ms: 'ms',
-          },
-        },
-      });
+      return duration(props.value);
     },
-    minWidth: 40,
   },
   {
     Header: 'IP',
@@ -97,7 +85,7 @@ const tableConfigTemplate = [
   {
     Header: 'Protocol',
     accessor: 'protocol',
-    minWidth: 40,
+    minWidth: 82,
   },
 ];
 

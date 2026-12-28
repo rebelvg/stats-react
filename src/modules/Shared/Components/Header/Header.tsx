@@ -1,7 +1,8 @@
 import React from 'react';
-import { NavLink, withRouter } from 'react-router-dom';
+import { Link, NavLink, withRouter } from 'react-router-dom';
 
 import { config } from '../../../../config';
+import { Icon } from '../Metrics';
 import ThemeSelect from './ThemeSelect';
 
 const handleLogout = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -36,6 +37,10 @@ class Header extends React.Component<any, { open: boolean }> {
           if (event.key === 'Escape') this.setState({ open: false });
         }}
       >
+        <Link className="stats-brand" to="/">
+          <Icon name="streams" />
+          Stream Stats
+        </Link>
         <button
           className="btn menu-toggle"
           aria-label="Menu"
@@ -65,14 +70,13 @@ class Header extends React.Component<any, { open: boolean }> {
           onClick={() => this.setState({ open: false })}
         >
           <NavLink exact to="/">
-            Home
+            Live
           </NavLink>
           <NavLink to="/streams">Streams</NavLink>
           <NavLink to="/subscribers">Subscribers</NavLink>
           <NavLink to="/ips">IPs</NavLink>
-          <NavLink exact to="/graphs">
-            Graphs
-          </NavLink>
+          <NavLink to="/graphs">Graphs</NavLink>
+          {isLoggedIn && <NavLink to="/user">User</NavLink>}
           {isLoggedIn ? (
             <a href="/" onClick={handleLogout}>
               Logout
@@ -88,7 +92,6 @@ class Header extends React.Component<any, { open: boolean }> {
               Login
             </a>
           )}
-          {isLoggedIn && <NavLink to="/user">User</NavLink>}
         </div>
         <ThemeSelect />
       </nav>

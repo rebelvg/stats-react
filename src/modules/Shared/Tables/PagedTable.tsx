@@ -9,6 +9,7 @@ interface Props {
   columns: any[];
   cardFields: string[];
   pages: number;
+  total: number;
   loading: boolean;
   getData: (size: number, page: number, filters: any[], sorts: any[]) => void;
   history: any;
@@ -80,7 +81,6 @@ export default class PagedTable extends Component<Props, any> {
     const { page, pageSize, filtered, sorted } = this.state;
     return (
       <div className="paged-table">
-        <button onClick={this.refresh}>Refresh</button>
         <ResponsiveTable
           cardFields={cardFields}
           onRefresh={this.refresh}
@@ -94,7 +94,7 @@ export default class PagedTable extends Component<Props, any> {
           defaultFiltered={filtered}
           defaultSorted={sorted}
           className="-striped -highlight"
-          showPaginationTop
+          total={this.props.total}
           onPageChange={(page) => this.update({ page })}
           onPageSizeChange={(pageSize, page) => this.update({ pageSize, page })}
           onFilteredChange={this.filter}
@@ -102,7 +102,6 @@ export default class PagedTable extends Component<Props, any> {
           filterable
           manual
         />
-        <button onClick={this.refresh}>Refresh</button>
       </div>
     );
   }

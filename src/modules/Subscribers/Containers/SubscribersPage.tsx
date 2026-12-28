@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
+import { Metric, duration } from '../../Shared/Components/Metrics';
 import { connect } from 'react-redux';
 import humanize from 'humanize-plus';
-import humanizeDuration from 'humanize-duration';
 import { Alert } from 'reactstrap';
 
 import PagedTable from '../../Shared/Tables/PagedTable';
@@ -28,8 +28,6 @@ class SubscribersPage extends Component<any, any> {
       options = {},
       info = {},
       total,
-      limit,
-      page,
       pages,
     } = this.props.data;
     const { totalBytes = 0, totalDuration = 0, totalIPs = 0 } = info;
@@ -38,8 +36,24 @@ class SubscribersPage extends Component<any, any> {
 
     return (
       <div className="stats-page">
+        <h1 className="page-title">Subscribers</h1>
         {error && <Alert color="danger">{error}</Alert>}
+        <div className="stats-totals">
+          <Metric icon="viewers" label="Subscribers" value={total} />
+          <Metric
+            icon="traffic"
+            label="Total traffic"
+            value={humanize.fileSize(totalBytes)}
+          />
+          <Metric
+            icon="duration"
+            label="Total duration"
+            value={duration(totalDuration, 3)}
+          />
+          <Metric icon="network" label="Unique IPs" value={totalIPs} />
+        </div>
         <PagedTable
+          total={total}
           data={subscribers}
           columns={subscribersTable(options)}
           cardFields={['channel', 'duration', 'bitrate', 'protocol']}
@@ -49,32 +63,6 @@ class SubscribersPage extends Component<any, any> {
           search={search}
           loading={isLoading}
         />
-
-        <div className="stats-totals">
-          <div className="mobile-total">
-            <span>Subscribers:</span> {total ?? 0}
-          </div>
-          <div>
-            <span>Total Traffic:</span> {humanize.fileSize(totalBytes)}
-          </div>
-          <div>
-            <span>Total Duration:</span>{' '}
-            {humanizeDuration(totalDuration * 1000, {
-              round: true,
-              largest: 3,
-            })}
-          </div>
-          <div>
-            <span>Unique IPs:</span> {totalIPs}
-          </div>
-        </div>
-        <div className="stats-counts">
-          <div>Showing: {subscribers.length}</div>
-          <div>Total: {total}</div>
-          <div>Limit: {limit}</div>
-          <div>Page: {page}</div>
-          <div>Pages: {pages}</div>
-        </div>
       </div>
     );
   }

@@ -36,27 +36,16 @@ class SubscriberPage extends Component<any, any> {
 
     return (
       <div>
-        <button
-          onClick={() => {
-            const id = this.props.match.params.id;
-
-            this.props.getAction(id);
-          }}
-        >
-          Refresh
-        </button>
-
+        <div className="section-heading">
+          <h1 className="page-title">Subscriber details</h1>
+          <button
+            className="btn action-button"
+            onClick={() => this.props.getAction(this.props.match.params.id)}
+          >
+            Refresh
+          </button>
+        </div>
         <SubscriberWrapper subscriber={subscriber} streams={streams} />
-
-        <button
-          onClick={() => {
-            const id = this.props.match.params.id;
-
-            this.props.getAction(id);
-          }}
-        >
-          Refresh
-        </button>
       </div>
     );
   }

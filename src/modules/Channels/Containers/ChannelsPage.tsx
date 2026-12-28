@@ -2,13 +2,85 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import _ from 'lodash';
 import { Alert } from 'reactstrap';
-import ResponsiveTable from '../../Shared/Tables/ResponsiveTable';
+import { Icon, duration } from '../../Shared/Components/Metrics';
 import moment from 'moment';
 import { Link } from 'react-router-dom';
-import humanize from 'humanize-plus';
-import humanizeDuration from 'humanize-duration';
 
 import { getAction, getError, getData } from '../../../redux/channels';
+
+function Location({ record }) {
+  if (record.location === undefined) return null;
+  const { city, country } = record.location || {};
+  return (
+    <div className="card-location">
+      Location: {[city, country].filter(Boolean).join(', ') || 'Unknown'}
+    </div>
+  );
+}
+
+function LiveStream({ stream }) {
+  const { subscribers = [] } = stream;
+  return (
+    <article className="stat-card live-stream">
+      <header>
+        <span className="signal">
+          <Icon name="streams" />
+        </span>
+        <div>
+          <h2>
+            <Link to={`/streams/${stream._id}`}>{stream.channel}</Link>
+          </h2>
+          <span>
+            {[stream.userName, stream.protocol?.toUpperCase()]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+        </div>
+        <span className="live-badge">Live</span>
+      </header>
+      <dl className="live-metrics">
+        <div>
+          <dt>Viewers</dt>
+          <dd>{subscribers.length}</dd>
+        </div>
+        <div>
+          <dt>Bitrate</dt>
+          <dd>{stream.bitrate} kbps</dd>
+        </div>
+        <div>
+          <dt>Duration</dt>
+          <dd>{duration(stream.duration)}</dd>
+        </div>
+      </dl>
+      <div className="live-meta">
+        <div>
+          <Icon name="server" />
+          {stream.server}/{stream.app}
+        </div>
+        <div>
+          <Icon name="duration" />
+          Started {moment(stream.connectCreated).format('D MMM YYYY, HH:mm')}
+        </div>
+        <Location record={stream} />
+      </div>
+      <details>
+        <summary>Viewers ({subscribers.length})</summary>
+        {subscribers.length === 0 && <p>No viewers connected.</p>}
+        {subscribers.map((viewer, index) => (
+          <div className="viewer" key={viewer._id}>
+            <Link to={`/subscribers/${viewer._id}`}>
+              #{index + 1} ·{' '}
+              {moment(viewer.connectCreated).format('D MMM, HH:mm')}
+            </Link>
+            <span>{duration(viewer.duration)}</span>
+            <span>{viewer.bitrate} kbps</span>
+            <Location record={viewer} />
+          </div>
+        ))}
+      </details>
+    </article>
+  );
+}
 
 @connect(
   (state) => ({
@@ -19,10 +91,6 @@ import { getAction, getError, getData } from '../../../redux/channels';
 )
 class ChannelsPage extends Component<any, any> {
   timerId;
-
-  constructor(props) {
-    super(props);
-  }
 
   componentDidMount() {
     this.props.getAction();
@@ -43,169 +111,28 @@ class ChannelsPage extends Component<any, any> {
 
     if (error) return <Alert color="danger">{error}</Alert>;
 
-    if (channels.length === 0)
-      return <Alert color="info">No channels online.</Alert>;
-
+    const streams = _.flatMap(channels, 'streams');
     return (
       <div>
-        {channels.map(({ streams }, channelId) => {
-          if (streams.length === 0) {
-            return (
-              <Alert key={channelId} color="info">
-                No streams online.
-              </Alert>
-            );
-          }
-
-          return (
-            <div key={channelId}>
-              {streams.map((stream, streamId) => {
-                return (
-                  <div key={`${channelId}-${streamId}}`}>
-                    <Alert key={channelId} color="success">
-                      {stream.server} {stream.app} {stream.channel}
-                    </Alert>
-                    <ResponsiveTable
-                      cardFields={['connectCreated', 'duration', 'bitrate']}
-                      columns={[
-                        {
-                          Header: 'Date',
-                          accessor: 'connectCreated',
-                          Cell: (props) => {
-                            return (
-                              <Link to={'/streams/' + props.original._id}>
-                                {moment(props.value).format(
-                                  'ddd D/MMM/YY HH:mm',
-                                )}
-                              </Link>
-                            );
-                          },
-                          minWidth: 40,
-                        },
-                        {
-                          Header: 'Duration',
-                          accessor: 'duration',
-                          Cell: (props) => {
-                            return humanizeDuration(props.value * 1000, {
-                              round: true,
-                              largest: 2,
-                              language: 'shortEn',
-                              languages: {
-                                shortEn: {
-                                  y: 'y',
-                                  mo: 'mo',
-                                  w: 'w',
-                                  d: 'd',
-                                  h: 'h',
-                                  m: 'm',
-                                  s: 'sec',
-                                  ms: 'ms',
-                                },
-                              },
-                            });
-                          },
-                          minWidth: 40,
-                        },
-                        {
-                          Header: 'Bitrate',
-                          accessor: 'bitrate',
-                          Cell: (props) => {
-                            return `${props.value} kbps`;
-                          },
-                          minWidth: 40,
-                        },
-                        {
-                          Header: 'Protocol',
-                          accessor: 'protocol',
-                          Cell: (props) => {
-                            return props.value || 'N/A';
-                          },
-                          minWidth: 40,
-                        },
-                        {
-                          Header: 'User',
-                          accessor: 'userName',
-                          Cell: (props) => {
-                            return props.value || 'N/A';
-                          },
-                          minWidth: 40,
-                        },
-                      ]}
-                      data={[stream]}
-                      showPagination={false}
-                      minRows={0}
-                      sortable={false}
-                    />
-                    <ResponsiveTable
-                      cardFields={['_id', 'duration', 'bitrate']}
-                      columns={[
-                        {
-                          Header: '',
-                          accessor: '_id',
-                          Cell: (props) => {
-                            return `#${props.index + 1}`;
-                          },
-                          minWidth: 5,
-                        },
-                        {
-                          Header: 'Connected',
-                          accessor: 'connectCreated',
-                          Cell: (props) => {
-                            return (
-                              <Link to={'/subscribers/' + props.original._id}>
-                                {moment(props.value).format(
-                                  'ddd D/MMM/YY HH:mm',
-                                )}
-                              </Link>
-                            );
-                          },
-                          minWidth: 40,
-                        },
-                        {
-                          Header: 'Duration',
-                          accessor: 'duration',
-                          Cell: (props) => {
-                            return humanizeDuration(props.value * 1000, {
-                              round: true,
-                              largest: 2,
-                              language: 'shortEn',
-                              languages: {
-                                shortEn: {
-                                  y: 'y',
-                                  mo: 'mo',
-                                  w: 'w',
-                                  d: 'd',
-                                  h: 'h',
-                                  m: 'm',
-                                  s: 'sec',
-                                  ms: 'ms',
-                                },
-                              },
-                            });
-                          },
-                          minWidth: 40,
-                        },
-                        {
-                          Header: 'Bitrate',
-                          accessor: 'bitrate',
-                          Cell: (props) => {
-                            return `${props.value} kbps`;
-                          },
-                          minWidth: 40,
-                        },
-                      ]}
-                      data={stream.subscribers}
-                      showPagination={false}
-                      minRows={0}
-                      sortable={false}
-                    />
-                    <br />
-                  </div>
-                );
-              })}
-            </div>
-          );
-        })}
+        <div className="section-heading">
+          <h1 className="page-title">Live channels</h1>
+          <span className="refresh-note">Updates every 5 seconds</span>
+        </div>
+        {streams.length ? (
+          <div className="live-grid">
+            {streams.map((stream) => (
+              <LiveStream key={stream._id} stream={stream} />
+            ))}
+          </div>
+        ) : (
+          <section className="offline">
+            <span className="signal">
+              <Icon name="streams" />
+            </span>
+            <h2>No channels live right now</h2>
+            <Link to="/streams">Browse stream history →</Link>
+          </section>
+        )}
       </div>
     );
   }

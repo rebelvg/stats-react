@@ -3,32 +3,12 @@
 }
 
 .menu-toggle.btn,
-.mobile-total,
+.stats-nav .stats-brand,
 .menu-title {
   display: none;
 }
 
-.bar-graph {
-  max-width: 900px;
-}
-
-.monthly-graph {
-  height: 720px;
-}
-
-@media (max-width: 760px) {
-  :root {
-    --panel: var(--surface, #fff);
-    --line: var(--border, #d6dee9);
-    --secondary-text: var(--muted, #526379);
-    --highlight: var(--accent, #135dab);
-  }
-
-  [data-theme='light'] body {
-    background: #f1f5fa;
-    color: #172539;
-  }
-
+@media (max-width: 1023px) {
   main {
     padding: 12px;
     overflow-wrap: anywhere;
@@ -90,11 +70,6 @@
     margin: 12px 0;
   }
 
-  .stats-page {
-    display: flex;
-    flex-direction: column;
-  }
-
   main button:not(.btn) {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -111,15 +86,6 @@
     min-height: 44px;
   }
 
-  .mobile-total {
-    display: block;
-  }
-
-  .paged-table > button,
-  .stats-counts {
-    display: none;
-  }
-
   .stats-totals,
   .filter-fields,
   .card-extra {
@@ -129,7 +95,6 @@
   }
 
   .stats-totals {
-    order: -1;
     margin-bottom: 10px;
   }
 
@@ -200,15 +165,6 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-
-  .live-badge {
-    color: #a7f3d0;
-    background: #145544;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 600;
   }
 
   .card-metrics {
@@ -301,5 +257,42 @@
 
   .card-pager select {
     margin-left: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  main {
+    padding: 22px;
+  }
+  main .stats-nav {
+    margin: -22px -22px 18px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .card-grid .stat-card:only-child {
+    grid-column: 1/-1;
+  }
+  .card-grid .stat-card {
+    margin-bottom: 0;
+  }
+  .card-pager {
+    margin-top: 16px;
+  }
+  .card-sort {
+    flex: 0 1 270px;
+  }
+  .card-refresh {
+    margin-left: auto;
+  }
+  .filter-fields,
+  .stats-totals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stats-totals:has(> :nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

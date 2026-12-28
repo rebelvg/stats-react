@@ -103,15 +103,8 @@ class AdminChannelsPage extends Component<any, { channels: IChannel[] }> {
 
     return (
       <div>
+        <h1 className="page-title">Channels</h1>
         <AdminHeader />
-
-        <button
-          onClick={() => {
-            this.updateData();
-          }}
-        >
-          Refresh
-        </button>
 
         <ResponsiveTable
           cardFields={['name', 'type']}
@@ -122,16 +115,8 @@ class AdminChannelsPage extends Component<any, { channels: IChannel[] }> {
           minRows={0}
           className="-striped -highlight"
           defaultPageSize={100}
-          showPaginationTop
+          onRefresh={this.updateData}
         />
-
-        <button
-          onClick={() => {
-            this.updateData();
-          }}
-        >
-          Refresh
-        </button>
       </div>
     );
   }

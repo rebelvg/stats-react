@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import { Metric, duration } from '../../Shared/Components/Metrics';
 import ResponsiveTable from '../../Shared/Tables/ResponsiveTable';
 import moment from 'moment';
 import {
@@ -15,7 +16,6 @@ import _ from 'lodash';
 import humanize from 'humanize-plus';
 import createHistory from 'history/createBrowserHistory';
 import qs from 'qs';
-import humanizeDuration from 'humanize-duration';
 
 import streamsTable from '../../Shared/Tables/StreamsTable';
 import subscribersTable from '../../Shared/Tables/SubscribersTable';
@@ -139,7 +139,7 @@ class StreamWrapper extends Component<any, any> {
 
     return (
       <div>
-        Stream
+        <h2>Stream</h2>
         <ResponsiveTable
           cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
           columns={streamsTable()}
@@ -148,7 +148,7 @@ class StreamWrapper extends Component<any, any> {
           minRows={0}
           sortable={false}
         />
-        Related Streams: {relatedStreams.length}
+        <h2>Related streams ({relatedStreams.length})</h2>
         <ResponsiveTable
           cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
           columns={streamsTable()}
@@ -157,54 +157,60 @@ class StreamWrapper extends Component<any, any> {
           minRows={0}
           sortable={false}
         />
-        <ResponsiveContainer width="100%" height={450}>
-          <LineChart
-            data={_.map(events, (event) => {
-              event.unixTime = moment(event.time).unix();
-              event.subscribersCount = event.subscribers.length;
-              return event;
-            })}
-            margin={{ top: 20, right: 50, left: 5, bottom: 5 }}
-          >
-            <XAxis
-              dataKey="unixTime"
-              tickFormatter={tickFormatter}
-              type="number"
-              scale="time"
-              domain={['dataMin', 'dataMax']}
-            />
-            <YAxis />
-            <Tooltip
-              labelFormatter={(value) => moment.unix(value).format('ddd HH:mm')}
-            />
-            <Legend />
-            <Line
-              name="Viewers"
-              type="stepAfter"
-              dataKey="subscribersCount"
-              stroke="#82ca9d"
-            />
-          </LineChart>
-        </ResponsiveContainer>
-        Subscribers: {subscribers.length}
+        <section className="graph-panel">
+          <h2>Viewers over time</h2>
+          <ResponsiveContainer width="100%" height={340}>
+            <LineChart
+              data={_.map(events, (event) => {
+                event.unixTime = moment(event.time).unix();
+                event.subscribersCount = event.subscribers.length;
+                return event;
+              })}
+              margin={{ top: 20, right: 50, left: 5, bottom: 5 }}
+            >
+              <XAxis
+                dataKey="unixTime"
+                tickFormatter={tickFormatter}
+                type="number"
+                scale="time"
+                domain={['dataMin', 'dataMax']}
+              />
+              <YAxis />
+              <Tooltip
+                labelFormatter={(value) =>
+                  moment.unix(value).format('ddd HH:mm')
+                }
+              />
+              <Legend />
+              <Line
+                name="Viewers"
+                type="stepAfter"
+                dataKey="subscribersCount"
+                stroke="#82ca9d"
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </section>
+        <h2>Subscribers ({subscribers.length})</h2>
         <div className="stats-totals">
-          <div>
-            <span>Total Traffic:</span> {humanize.fileSize(totalBytes)}
-          </div>
-          <div>
-            <span>Total Duration:</span>{' '}
-            {humanizeDuration(totalDuration * 1000, {
-              round: true,
-              largest: 3,
-            })}
-          </div>
-          <div>
-            <span>Total Peak Viewers:</span> {totalPeakViewers}
-          </div>
-          <div>
-            <span>Unique IPs:</span> {totalIPs}
-          </div>
+          <Metric
+            icon="traffic"
+            label="Total traffic"
+            value={humanize.fileSize(totalBytes)}
+          />
+          <Metric
+            icon="duration"
+            label="Total duration"
+            value={duration(totalDuration, 3)}
+          />
+          <Metric
+            icon="viewers"
+            label="Peak viewers"
+            value={totalPeakViewers}
+          />
+          <Metric icon="network" label="Unique IPs" value={totalIPs} />
         </div>
+
         <ResponsiveTable
           cardFields={['channel', 'duration', 'bitrate', 'protocol']}
           columns={subscribersTable(options, ['app', 'channel'])}

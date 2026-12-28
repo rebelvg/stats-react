@@ -32,15 +32,8 @@ class UsersPage extends Component<any, any> {
 
     return (
       <div>
+        <h1 className="page-title">Users</h1>
         <AdminHeader />
-
-        <button
-          onClick={() => {
-            this.props.getAction();
-          }}
-        >
-          Refresh
-        </button>
 
         <ResponsiveTable
           cardFields={['name', 'isAdmin', 'isStreamer']}
@@ -51,16 +44,8 @@ class UsersPage extends Component<any, any> {
           minRows={0}
           className="-striped -highlight"
           defaultPageSize={100}
-          showPaginationTop
+          onRefresh={this.props.getAction}
         />
-
-        <button
-          onClick={() => {
-            this.props.getAction();
-          }}
-        >
-          Refresh
-        </button>
       </div>
     );
   }

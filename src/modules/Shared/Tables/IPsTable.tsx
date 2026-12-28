@@ -21,6 +21,7 @@ const tableConfigTemplate = [
     Header: 'Country',
     accessor: 'api.country',
     Cell: (props) => {
+      if (!props.original.api) return 'Unknown';
       if (props.original.api.status !== 'success')
         return props.original.api.message;
 

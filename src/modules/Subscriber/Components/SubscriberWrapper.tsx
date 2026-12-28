@@ -16,7 +16,7 @@ class StreamWrapper extends Component<any, any> {
 
     return (
       <div>
-        Subscriber
+        <h2>Subscriber</h2>
         <ResponsiveTable
           cardFields={['channel', 'duration', 'bitrate', 'protocol']}
           columns={subscribersTable()}
@@ -25,7 +25,7 @@ class StreamWrapper extends Component<any, any> {
           minRows={0}
           sortable={false}
         />
-        Streams: {streams.length}
+        <h2>Streams ({streams.length})</h2>
         <ResponsiveTable
           cardFields={['channel', 'duration', 'bitrate', 'peakViewersCount']}
           columns={streamsTable({
