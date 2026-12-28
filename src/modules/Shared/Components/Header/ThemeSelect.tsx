@@ -4,7 +4,7 @@ const storageKey = 'stats-theme';
 
 function readTheme() {
   const saved = window.localStorage.getItem(storageKey);
-  return saved === 'light' || saved === 'system' ? saved : 'dark';
+  return saved === 'light' || saved === 'dark' ? saved : 'system';
 }
 
 class ThemeSelect extends Component {
