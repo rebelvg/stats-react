@@ -3,6 +3,7 @@ export type TimelineEvent = {
   type: 'appStarted' | 'appStopped' | 'viewerJoined' | 'viewerLeft';
   time: string;
   startedAt?: string;
+  location?: { city: string | null; country: string | null } | null;
   app: string;
   protocol: string;
 };

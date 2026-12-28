@@ -47,9 +47,19 @@ class EventRow extends React.PureComponent<{
         <Link to={(app ? '/streams/' : '/subscribers/') + event.id}>
           <span className="event-info">
             <strong>{labels[event.type]}</strong>
-            <span>
-              <b>{event.app}</b> · {event.protocol.toUpperCase()}
-              {!app && ' · #' + event.id.slice(-6)}
+            <span className="event-meta">
+              <span>
+                <b>{event.app}</b> · {event.protocol.toUpperCase()}
+                {!app && ' · #' + event.id.slice(-6)}
+              </span>
+              {!app && event.location !== undefined && (
+                <span className="event-location">
+                  <Icon name="pin" />
+                  {[event.location?.city, event.location?.country]
+                    .filter(Boolean)
+                    .join(', ') || 'Unknown'}
+                </span>
+              )}
             </span>
           </span>
           {event.startedAt && (

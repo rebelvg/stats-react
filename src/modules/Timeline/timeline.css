@@ -281,6 +281,21 @@
   font-weight: 600;
   color: var(--text, #172539);
 }
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+.event-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.event-location svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
 .event-duration {
   flex: none;
 }
