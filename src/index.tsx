@@ -11,6 +11,7 @@ import 'react-table/react-table.css';
 import './theme.css';
 import './mobile.css';
 import './dashboard.css';
+import './modules/Timeline/timeline.css';
 
 injectTapEventPlugin();
 

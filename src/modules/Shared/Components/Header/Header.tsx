@@ -13,6 +13,7 @@ const handleLogout = (event: React.MouseEvent<HTMLAnchorElement>) => {
 };
 
 const sections = {
+  timeline: 'Channel timeline',
   streams: 'Streams',
   subscribers: 'Subscribers',
   ips: 'IPs',
@@ -72,6 +73,7 @@ class Header extends React.Component<any, { open: boolean }> {
           <NavLink exact to="/">
             Live
           </NavLink>
+          <NavLink to="/timeline">Timeline</NavLink>
           <NavLink to="/streams">Streams</NavLink>
           <NavLink to="/subscribers">Subscribers</NavLink>
           <NavLink to="/ips">IPs</NavLink>

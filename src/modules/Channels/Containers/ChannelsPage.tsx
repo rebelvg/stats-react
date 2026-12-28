@@ -5,6 +5,7 @@ import { Alert } from 'reactstrap';
 import { Icon, duration } from '../../Shared/Components/Metrics';
 import moment from 'moment';
 import { Link } from 'react-router-dom';
+import { timelineLink } from '../../Timeline/timeline';
 
 import { getAction, getError, getData } from '../../../redux/channels';
 
@@ -62,6 +63,10 @@ function LiveStream({ stream }) {
           Started {moment(stream.connectCreated).format('D MMM YYYY, HH:mm')}
         </div>
         <Location record={stream} />
+        <div>
+          <Icon name="traffic" />
+          <Link to={timelineLink(stream.channel)}>Channel timeline →</Link>
+        </div>
       </div>
       <details>
         <summary>Viewers ({subscribers.length})</summary>

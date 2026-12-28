@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import moment from 'moment';
 import { Link } from 'react-router-dom';
+import { timelineLink } from '../../Timeline/timeline';
 import humanize from 'humanize-plus';
 import _ from 'lodash';
 import { duration } from '../Components/Metrics';
@@ -26,6 +27,7 @@ const tableConfigTemplate = [
   {
     Header: 'Channel',
     accessor: 'channel',
+    Cell: ({ value }) => <Link to={timelineLink(value)}>{value}</Link>,
     minWidth: 106,
   },
   {
